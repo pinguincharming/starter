@@ -2,6 +2,9 @@
   "$schema": "../../node_modules/wrangler/config-schema.json",
   "name": "auth",
   "main": "src/cloudflare/worker.ts",
+  "routes": [{ "pattern": "auth.pinguincharming.com", "custom_domain": true }],
+  // Apps that still use the address from before the domain are sent on, see src/former-address.ts.
+  "workers_dev": true,
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
@@ -15,7 +18,7 @@
   ],
   "vars": {
     "AUTH_MODE": "hub",
-    "BETTER_AUTH_URL": "https://auth.altivola.workers.dev",
+    "BETTER_AUTH_URL": "https://auth.pinguincharming.com",
     "MAIL_PROVIDER": "none"
   }
 }

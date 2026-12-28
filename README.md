@@ -132,7 +132,7 @@ Each app manages its existing local sessions.
 ### Set up the hub
 
 1. Pick the hub origin before registering any apps. The Worker config uses
-   `https://auth.altivola.workers.dev`. Create a dedicated PostgreSQL database,
+   `https://auth.pinguincharming.com`. Create a dedicated PostgreSQL database,
    run the migrations under `packages/db/migrations` against it, and point a
    dedicated Hyperdrive binding at it.
 2. Set the dedicated Hyperdrive ID in `apps/api/wrangler.auth.jsonc` for the target account. Keep caching disabled.
@@ -141,8 +141,8 @@ Each app manages its existing local sessions.
 
    | Provider | Callback                                                     |
    | -------- | ------------------------------------------------------------ |
-   | Google   | `https://auth.altivola.workers.dev/api/auth/callback/google` |
-   | GitHub   | `https://auth.altivola.workers.dev/api/auth/callback/github` |
+   | Google   | `https://auth.pinguincharming.com/api/auth/callback/google` |
+   | GitHub   | `https://auth.pinguincharming.com/api/auth/callback/github` |
 
    Store the corresponding `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`,
    `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` as Worker secrets. Enable
@@ -171,7 +171,7 @@ node packages/auth/register-client.ts 'Pichy Starter' \
   https://starter.altivola.workers.dev/api/auth/callback/altivola
 ```
 
-Set `ALTIVOLA_AUTH_ISSUER=https://auth.altivola.workers.dev` and the printed
+Set `ALTIVOLA_AUTH_ISSUER=https://auth.pinguincharming.com` and the printed
 `ALTIVOLA_AUTH_CLIENT_ID` and `ALTIVOLA_AUTH_CLIENT_SECRET` in the app's server
 environment. Starter then shows **Continue with Google** and **Continue with GitHub**. The selected
 provider starts through the hub automatically. Configure both social providers

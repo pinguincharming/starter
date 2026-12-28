@@ -4,6 +4,7 @@ import { createAuth } from '@app/auth'
 import { createSql, type Sql } from '@app/db'
 import { createApp } from '../app.ts'
 import { enabledProviders, oauthProviders, parseEnv } from '../env.ts'
+import { hubMovedTo } from '../former-address.ts'
 import { createHub } from '../hub.ts'
 import { createMailer } from '../mailer.ts'
 import { createQueueJobs, type JobMessage, runQueueBatch } from './queues.ts'
@@ -85,6 +86,10 @@ function withRequestSql<T>(bindings: Bindings, ctx: ExecutionContext, fn: () => 
 
 export default {
   fetch(request, bindings, ctx) {
+    if (bindings.AUTH_MODE === 'hub') {
+      const moved = hubMovedTo(request.method, new URL(request.url), bindings.BETTER_AUTH_URL as string)
+      if (moved) return Response.redirect(moved, 302)
+    }
     return withRequestSql(bindings, ctx, async () => (await getApp(bindings)).fetch(request))
   },
 
