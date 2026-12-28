@@ -139,8 +139,8 @@ Each app manages its existing local sessions.
    Set an independent `BETTER_AUTH_SECRET` for that Worker. Configure one OAuth
    app in each provider console using these callbacks:
 
-   | Provider | Callback                                                     |
-   | -------- | ------------------------------------------------------------ |
+   | Provider | Callback                                                    |
+   | -------- | ----------------------------------------------------------- |
    | Google   | `https://auth.pinguincharming.com/api/auth/callback/google` |
    | GitHub   | `https://auth.pinguincharming.com/api/auth/callback/github` |
 
